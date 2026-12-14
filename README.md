@@ -1,8 +1,8 @@
 # asahi-tools
 
-> **⚠️ ALPHA STATUS (v0.4.0-alpha.1)**
+> **Alpha (v0.4.0-alpha.1)**
 >
-> This is an **unstable alpha release**. The widget system, GTK UI, and calibration tools are functional but may contain bugs. Tested on Fedora Asahi Remix (M1 Pro). Expect rough edges. Report issues on GitHub.
+> This is an unstable alpha release. The widget system, GTK UI and calibration tools work, but they may still have bugs. I've tested it on Fedora Asahi Remix (M1 Pro). Expect rough edges, and please report issues on GitHub.
 
 
 [![CI](https://github.com/Mandrusian/asahi-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/Mandrusian/asahi-tools/actions/workflows/ci.yml)
@@ -10,9 +10,9 @@
 ![platform](https://img.shields.io/badge/platform-Asahi%20Linux-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-Native settings, monitoring, and control tools for Apple Silicon Macs on Asahi Linux — the stuff GNOME/KDE Settings doesn't expose.
+Native settings, monitoring and control tools for Apple Silicon Macs on Asahi Linux, for the stuff GNOME/KDE Settings doesn't expose.
 
-A GTK4 app for daily use, a terminal dashboard for power users, and a set of small focused CLIs and daemons underneath.
+There's a GTK4 app for daily use, a terminal dashboard for power users, and a set of small CLIs and daemons underneath.
 
     asahi-gtk    ── the settings app (10 pages)
     asahi-tui    ── terminal dashboard + launcher
@@ -27,7 +27,7 @@ A GTK4 app for daily use, a terminal dashboard for power users, and a set of sma
 
 ## What it actually does
 
-Every Asahi Linux install has gaps that stock settings panels don't fill: no battery threshold control, no manual fan targets, no trackpad force-click, no safe kernel update helper, no WiFi drop logger, no sensor explorer. This project fills them, with a coherent GUI wrapping it all.
+The stock settings panels on Asahi Linux leave a lot out: no battery threshold control, no manual fan targets, no trackpad force-click, no safe kernel update helper, no WiFi drop logger, no sensor explorer. This fills those gaps and puts one GUI on top of all of it.
 
 | Category | Features |
 |---|---|
@@ -51,11 +51,11 @@ Every Asahi Linux install has gaps that stock settings panels don't fill: no bat
     - gtk4-devel, libadwaita-devel (for the GUI)
     - NetworkManager, bluez (for the network tools)
 
-### One-liner (source build — recommended)
+### One-liner (source build, recommended)
 
     curl -fsSL https://raw.githubusercontent.com/Mandrusian/asahi-tools/main/install.sh | sh -s -- --source
 
-Runs an interactive TUI: pick components, confirm, install. Takes ~3 min for a full build.
+It runs an interactive TUI: pick components, confirm, install. A full build takes ~3 min.
 
 ### Non-interactive
 
@@ -97,14 +97,14 @@ Removes all binaries, scripts, desktop entries, and systemd units. Preserves `~/
 
 ## What's new in v0.4.0-alpha.1
 
-Builds on the v0.3.0 consolidation release with an Adwaita sidebar UI, customizable dashboard widgets, power profiles, and ambient light support:
+This builds on the v0.3.0 consolidation release with an Adwaita sidebar UI, customizable dashboard widgets, power profiles and ambient light support:
 
-- **GUI (`asahi-gtk`)**: 10 pages (Dashboard, Battery, Thermal, Profiles, Network, Display, Input, System, Services, About) with a collapsible sidebar and customizable dashboard widget grid
-- **Power profiles**: `quiet`, `balanced`, and `performance` presets via `asahi-priv-daemon` + battery charge cap synchronization
-- **Ambient light auto-brightness (ALS)**: integrated into `asahi-priv-daemon` with smooth curve interpolation and manual override window
-- **Power & sleep utilities**: `asahi-power-draw` live SMC rail monitor and `asahi-sleep-log` sleep/wake telemetry logger
-- **Unified CLI & completions**: `asahi` dispatcher and `asahi-completions bash|zsh|fish`
-- **Portable smoke & unit tests**: `cargo test --workspace --exclude asahi-gtk` runs without GTK4/hardware
+- GUI (`asahi-gtk`): 10 pages (Dashboard, Battery, Thermal, Profiles, Network, Display, Input, System, Services, About) with a collapsible sidebar and customizable dashboard widget grid
+- Power profiles: `quiet`, `balanced`, and `performance` presets via `asahi-priv-daemon` + battery charge cap synchronization
+- Ambient light auto-brightness (ALS): integrated into `asahi-priv-daemon` with smooth curve interpolation and manual override window
+- Power and sleep utilities: `asahi-power-draw` live SMC rail monitor and `asahi-sleep-log` sleep/wake telemetry logger
+- Unified CLI and completions: `asahi` dispatcher and `asahi-completions bash|zsh|fish`
+- Portable smoke and unit tests: `cargo test --workspace --exclude asahi-gtk` runs without GTK4/hardware
 
 <details>
 <summary>Previous release notes (v0.3.0)</summary>
@@ -123,18 +123,18 @@ Builds on the v0.3.0 consolidation release with an Adwaita sidebar UI, customiza
 
 Ten pages:
 
-- Dashboard — customizable widget grid (battery, CPU temp, fans, memory, Wi-Fi, profile, uptime, brightness, quick actions)
-- Battery — threshold editor, 2-hour override, live charge graph
-- Thermal — sensor grid, per-fan manual RPM, Auto/Max
-- Profiles — quiet/balanced/performance presets
-- Network — WiFi status, clipboard copy, module restart
-- Display — brightness slider, output switcher
-- Input — keyboard backlight, layout, Fn mode, trackpad force-click settings
-- System — kernel/uptime/bootloader info, diagnostic bundle, Btrfs snapshot
-- Services — start/stop/enable every daemon
-- About — version and license info
+- Dashboard: customizable widget grid (battery, CPU temp, fans, memory, Wi-Fi, profile, uptime, brightness, quick actions)
+- Battery: threshold editor, 2-hour override, live charge graph
+- Thermal: sensor grid, per-fan manual RPM, Auto/Max
+- Profiles: quiet/balanced/performance presets
+- Network: WiFi status, clipboard copy, module restart
+- Display: brightness slider, output switcher
+- Input: keyboard backlight, layout, Fn mode, trackpad force-click settings
+- System: kernel/uptime/bootloader info, diagnostic bundle, Btrfs snapshot
+- Services: start/stop/enable every daemon
+- About: version and license info
 
-Sliders and toggles act immediately — no Save button on controls. Privileged operations go through `asahi-priv-daemon` over a Unix socket, so there are no auth prompts after the daemon starts.
+Sliders and toggles apply right away, so there's no Save button. Privileged operations go through `asahi-priv-daemon` over a Unix socket, so once the daemon is running you won't get auth prompts.
 
 ### Asahi Tools (TUI)
 
@@ -142,7 +142,7 @@ Sliders and toggles act immediately — no Save button on controls. Privileged o
 
 Four tabs: Tools (13 categorized tools), Battery, Thermal, Network. Arrow keys navigate; Enter launches the selected tool; `1`-`4` or `Tab` jump between tabs.
 
-Prompts for sudo once at startup, then caches for the session. All privileged actions use `sudo -n` after that.
+It asks for sudo once at startup and caches it for the session. After that, every privileged action uses `sudo -n`.
 
 ## Architecture
 
@@ -170,11 +170,11 @@ Prompts for sudo once at startup, then caches for the session. All privileged ac
                                    │ thermal watchdog   │
                                    └────────────────────┘
 
-Design principle: the GUI and TUI never write to sysfs. Every privileged operation flows through a daemon that owns the file descriptor. The daemon whitelists operations (e.g., `RestartModule` only accepts 7 specific modules), so a compromised client can't DoS the system. Socket mode is `0666` — the whitelist is the safety boundary, not the file permission.
+The GUI and TUI never write to sysfs. Every privileged operation goes through a daemon that owns the file descriptor. The daemon whitelists operations (e.g., `RestartModule` only accepts 7 specific modules), so a compromised client can't DoS the system. The socket mode is `0666`, so the whitelist is the safety boundary, not the file permission.
 
 ## CLI reference
 
-Every tool follows the same conventions: `--help` for usage, `--json` for machine-readable output where applicable.
+Every tool follows the same conventions: `--help` for usage, and `--json` for machine-readable output where it makes sense.
 
 ### Battery
 
@@ -189,7 +189,7 @@ Every tool follows the same conventions: `--help` for usage, `--json` for machin
     sys-monitor                                # TUI: temperatures + fan control
     asahi-priv-daemon                          # systemd service (run as root)
 
-Fan control via the GUI or by talking to `/run/asahi-sysmon.sock` directly.
+Fan control works through the GUI, or by talking to `/run/asahi-sysmon.sock` directly.
 
 ### Trackpad
 
@@ -197,7 +197,7 @@ Fan control via the GUI or by talking to `/run/asahi-sysmon.sock` directly.
     asahi-force-click                          # daemon (normally via systemd)
     asahi-trackpad-viz                         # TUI: pressure + touch visualization
 
-Thresholds are stored in `~/.config/asahi-tools/trackpad.json` — edit or use the GUI.
+Thresholds are stored in `~/.config/asahi-tools/trackpad.json`. Edit that file or use the GUI.
 
 ### Scripts
 
@@ -229,7 +229,7 @@ Both tools auto-detect the source tree and find sibling binaries, so you can dev
 
 ### Optional: passwordless sudo
 
-For a smoother experience, drop this into `/etc/sudoers.d/asahi-tools` (replace `youruser` with your username):
+If you don't want password prompts, drop this into `/etc/sudoers.d/asahi-tools` (replace `youruser` with your username):
 
     youruser ALL=(ALL) NOPASSWD: /usr/local/bin/asahi-priv-daemon
     youruser ALL=(ALL) NOPASSWD: /usr/local/bin/asahi-charge-daemon
@@ -255,7 +255,7 @@ SELinux is blocking execution from `/home/`. Daemons must be installed under `/u
 
 1. Run calibration: Input → Force click → Run calibration
 2. Enable the daemon: Services → Trackpad right click → toggle
-3. Check `systemctl status asahi-force-click` — if it says `no Apple trackpad`, verify `ls /dev/input/event*` shows your trackpad
+3. Check `systemctl status asahi-force-click`. If it says `no Apple trackpad`, make sure `ls /dev/input/event*` shows your trackpad
 4. If it fires too easily, increase `press limit` in the Input tab (calibration sets this automatically)
 
 ### Keyboard backlight / display slider prompts for password
@@ -273,12 +273,12 @@ SELinux is blocking execution from `/home/`. Daemons must be installed under `/u
 
 ### Notification hub doesn't fire
 
-Check user unit:
+Check the user unit:
 
     systemctl --user status asahi-notify-hub
     systemctl --user enable --now asahi-notify-hub
 
-Verify `notify-send` works: `notify-send "Test" "Hello"` — if nothing appears, install `libnotify` (`sudo dnf install libnotify`).
+Check that `notify-send` works with `notify-send "Test" "Hello"`. If nothing shows up, install `libnotify` (`sudo dnf install libnotify`).
 
 ### "No such device" when opening /run/asahi-priv.sock
 
@@ -289,7 +289,7 @@ The daemon isn't running, or the socket was left stale:
 
 ## Contributing
 
-Pull requests welcome. The build is:
+Pull requests are welcome. The build is:
 
     cargo fmt --all -- --check    # CI enforces
     cargo clippy --workspace
@@ -300,10 +300,10 @@ CI runs on `ubuntu-24.04` (with GTK4/Adwaita/evdev headers) across the full work
 
 ## Acknowledgments
 
-Asahi Linux community — especially the kernel devs working on `spi-hid-apple`, `macsmc-hwmon`, and the DCP display stack. The GUI follows Adwaita conventions; the TUI follows ratatui idioms; nothing here would exist without those upstream projects.
+Thanks to the Asahi Linux community, especially the kernel devs working on `spi-hid-apple`, `macsmc-hwmon` and the DCP display stack. The GUI follows Adwaita conventions and the TUI follows ratatui idioms. None of this would exist without those upstream projects.
 
-The haptic feedback driver (Taptic Engine force click) is not implemented — that's kernel-side work in progress upstream. This project does pressure-based right-click without haptics.
+The haptic feedback driver (Taptic Engine force click) isn't implemented. That's kernel-side work still in progress upstream, so this does pressure-based right-click without haptics.
 
 ## License
 
-MIT — see LICENSE.
+MIT. See LICENSE.
